@@ -254,34 +254,48 @@ body {
 }
 
 .item-card.winner {
-  border-bottom-color: var(--sb-gold);
-  background: #ffffff;
+  background: #f0fdf4;
+  /* Very light green */
+  border: 2px solid var(--sb-green);
+  box-shadow: 0 0 20px rgba(0, 112, 74, 0.2);
+  transform: translateY(-8px);
+  z-index: 2;
+  /* Bring to front */
 }
 
-/* Add a diagonal banner for winner maybe? Or keep badge */
+/* Add a diagonal ribbon or just make the badge huge */
+.item-card.winner::before {
+  content: '★ BEST PRICE';
+  position: absolute;
+  top: 10px;
+  right: -30px;
+  background: var(--sb-gold);
+  color: #fff;
+  padding: 0.25rem 3rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Clean up old border logic if conflict */
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.5rem;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  /* Lighter divider */
   padding-bottom: 1rem;
 }
 
-.card-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.item-label {
-  font-weight: 800;
-  font-size: 1.25rem;
-  color: var(--sb-green-deep);
-}
+/* ... existing actions ... */
 
 .remove-btn {
+  /* ... existing styles ... */
   background: #f0f0f0;
   border: none;
   color: #666;
@@ -294,29 +308,25 @@ body {
   cursor: pointer;
   font-size: 1rem;
   transition: all 0.2s;
+  z-index: 5;
+  /* Ensure clickable */
 }
 
-.remove-btn:hover {
-  background: #ffe0e0;
-  color: #d32f2f;
-}
-
-/* Badge */
+/* Badge - make it distinct from ribbon if we keep it, or hide it? 
+   Let's keep the badge but style it as a secondary confirmation 
+   OR hide the old badge and rely on the ribbon/card style.
+   Let's hide the old badge in JS or just style it to be huge? 
+   Actually, let's keep the badge 'hidden' by default in CSS and only show if JS toggles custom class, 
+   but we added a ribbon pseudo-element which is permanent on .winner class. 
+   Let's style the JS-toggled badge as a specific "Winner" pill so it's not redundant.
+*/
 .winner-badge {
-  background: var(--sb-gold);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.7rem;
-  padding: 0.3rem 0.8rem;
-  border-radius: 100px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgba(203, 162, 88, 0.5);
-  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: none !important;
+  /* Hide the old small badge in header, we use the ribbon now */
 }
 
-.winner-badge.hidden {
-  display: none;
-}
+/* Inputs */
+/* ... */
 
 @keyframes popIn {
   from {
@@ -380,6 +390,20 @@ body {
   color: var(--sb-green);
   display: block;
   line-height: 1;
+  transition: all 0.3s;
+}
+
+.item-card.winner .unit-price {
+  color: var(--sb-gold);
+  /* Gold price for winner */
+  transform: scale(1.1);
+  transform-origin: right center;
+  text-shadow: 0 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.item-card.winner .unit-label {
+  color: var(--sb-green-deep);
+  font-weight: 700;
 }
 
 .unit-label {
