@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="どちらが安いかすぐに計算できる、シンプルで直感的な単位価格計算ツール。スーパーでの買い物に最適です。" />
+  <title>どっちがお得？ - Price Comparator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;600;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="background-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <h1>価格比較ツール</h1>
+      <p>金額と量を入力してね</p>
+    </header>
+
+    <div class="controls">
+      <button id="add-item-btn" class="control-btn add-btn">
+        <span class="icon">+</span> 商品を追加
+      </button>
+    </div>
+
+    <div class="comparison-grid" id="items-container">
+      <!-- Dynamic Items will be injected here -->
+    </div>
+
+    <div class="summary-card hidden" id="summary-card">
+      <p class="summary-text" id="summary-text">...</p>
+      <button id="reset-btn" class="reset-button">リセット</button>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>
